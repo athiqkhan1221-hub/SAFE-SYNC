@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display+SC:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap');
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --sr-bg: #030407;
+  --sr-bg-elevated: #070b14;
+  --sr-bg-card: #0a1120;
+  --sr-primary: #1558c9;
+  --sr-primary-light: #3c7be4;
+  --sr-primary-lighter: #7aa8f5;
+  --sr-primary-pale: #c8dcff;
+  --sr-primary-dark: #0e3a87;
+  --sr-text: #f3f7ff;
+  --sr-text-muted: #9eb5de;
+  --sr-text-dim: #667fab;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--sr-bg);
+    color: var(--sr-text);
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  .font-headline {
+    font-family: 'Playfair Display SC', Georgia, serif;
+  }
+
+  .font-body {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+/* Custom subtle animations strictly within #030407 and #1558c9 */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+.animate-dash-flow {
+  animation: dash-flow 3.2s linear infinite;
+}
+
+.animate-fade-slide-up {
+  animation: fade-slide-up 0.38s ease-out both;
+}
+
+/* Custom scrollbar matching #030407 & #1558c9 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030407;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(21, 88, 201, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(21, 88, 201, 0.65);
+}
+
+/* Leaflet Dark Theme Overrides (#030407 + #1558c9) */
+.leaflet-container {
+  background-color: #030407;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+.leaflet-tile-midnight .leaflet-tile-pane {
+  filter: invert(96%) hue-rotate(195deg) brightness(86%) contrast(94%) saturate(65%);
+}
+
+.leaflet-control-zoom {
+  border: 1px solid rgba(21, 88, 201, 0.35) !important;
+  border-radius: 0.75rem !important;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(3, 4, 7, 0.75) !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: rgba(7, 11, 20, 0.92) !important;
+  color: #c8dcff !important;
+  border-bottom: 1px solid rgba(21, 88, 201, 0.25) !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: rgba(21, 88, 201, 0.3) !important;
+  color: #ffffff !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(3, 4, 7, 0.8) !important;
+  color: #667fab !important;
+  font-size: 10px !important;
+  border-top-left-radius: 0.5rem;
+}
+
+.leaflet-control-attribution a {
+  color: #7aa8f5 !important;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #070b14 !important;
+  color: #f3f7ff !important;
+  border: 1px solid rgba(21, 88, 201, 0.45);
+  box-shadow: 0 12px 32px rgba(3, 4, 7, 0.85) !important;
+}
+
+.leaflet-popup-content {
+  margin: 10px 14px !important;
+  font-family: 'DM Sans', system-ui, sans-serif !important;
+}
+
+.leaflet-popup-close-button {
+  color: #9eb5de !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #ffffff !important;
+}
+
+.saferoute-marker-icon {
+  background: transparent;
+  border: none;
+}
